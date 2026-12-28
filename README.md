@@ -4,12 +4,12 @@
 
 ### AI-Powered Plant Disease Detection and Diagnosis Platform
 
-An intelligent full-stack web application that detects plant diseases from leaf images using Deep Learning and generates comprehensive AI-powered diagnosis reports with treatment recommendations.
+An intelligent full-stack web application that estimates which of 38 leaf conditions a photo shows and presents a printable report with treatment guidance.
 
 ![React](https://img.shields.io/badge/Frontend-React-61DAFB?style=for-the-badge&logo=react)
 ![Flask](https://img.shields.io/badge/Backend-Flask-000000?style=for-the-badge&logo=flask)
 ![TensorFlow](https://img.shields.io/badge/AI-TensorFlow-FF6F00?style=for-the-badge&logo=tensorflow)
-![Python](https://img.shields.io/badge/Python-3.x-3776AB?style=for-the-badge&logo=python)
+![Python](https://img.shields.io/badge/Python-3.11-3776AB?style=for-the-badge&logo=python)
 ![License](https://img.shields.io/badge/License-MIT-success?style=for-the-badge)
 
 </div>
@@ -49,11 +49,11 @@ An intelligent full-stack web application that detects plant diseases from leaf 
 
 ## 🌿 Overview
 
-PlantGuard AI is an AI-Powered Plant Disease Detection and Diagnosis Platform developed to assist farmers, students, researchers, and agriculture enthusiasts in identifying plant diseases quickly and accurately.
+PlantGuard AI is an AI-Powered Plant Disease Detection and Diagnosis Platform developed to assist farmers, students, researchers, and agriculture enthusiasts in getting a first indication of what may be wrong with a plant.
 
-The application combines a **React frontend**, a **Flask REST API**, and a **TensorFlow Deep Learning model** to analyze uploaded plant leaf images. After prediction, the system generates an AI diagnosis dashboard containing disease information, confidence score, severity level, preventive measures, treatment recommendations, and a downloadable PDF diagnosis report.
+The application combines a **React frontend**, a **Flask REST API**, and a **TensorFlow Deep Learning model** to analyze uploaded plant leaf images. After prediction, the system shows a prediction report containing disease information, confidence score, severity level, preventive measures, treatment recommendations, and a print view that can be saved as PDF.
 
-Unlike traditional image classifiers, PlantGuard AI focuses on providing meaningful insights rather than only predicting disease names, making it more practical for educational and agricultural applications.
+> **Results are estimates, not diagnoses.** No accuracy figure has been measured for this model, and it will also predict a class for images that are not leaves. See [Limitations](#-limitations).
 
 ---
 
@@ -63,9 +63,11 @@ Unlike traditional image classifiers, PlantGuard AI focuses on providing meaning
 - 📷 Drag & drop image upload interface
 - 🔍 TensorFlow-based disease classification
 - 📊 Confidence score visualization
-- 📄 Professional AI diagnosis PDF report
+- 📄 Printable prediction report (browser print / save as PDF)
 - 📚 Searchable disease encyclopedia
 - ⚠️ Disease risk factor breakdown
+- ❔ Low-confidence results shown as inconclusive
+- 🧾 Upload validation and clear error states
 - 🛡️ Prevention guidelines
 - 🧪 Chemical treatment recommendations
 - 🌱 Organic treatment recommendations
@@ -94,7 +96,7 @@ The landing page introduces PlantGuard AI with a clean modern interface, project
   <img src="docs/screenshots/detection-before.png" width="100%" alt="Detection Tool Before Prediction"/>
 </p>
 
-**After Prediction** — PlantGuard AI generates a detailed AI diagnosis dashboard containing the disease prediction, confidence score, severity, disease overview, treatment recommendations, and a downloadable PDF report.
+**After Prediction** — PlantGuard AI shows the predicted condition, model score, severity, overview, treatment guidance and a print button.
 
 <p align="center">
   <img src="docs/screenshots/detection-after.png" width="100%" alt="Detection Tool After Prediction"/>
@@ -104,7 +106,7 @@ The landing page introduces PlantGuard AI with a clean modern interface, project
 
 ### 📚 Disease Encyclopedia
 
-Browse a searchable collection of plant diseases with symptoms, prevention methods, and treatment recommendations.
+Browse a searchable collection of 69 plant diseases with symptoms, prevention methods, and treatment recommendations.
 
 <p align="center">
   <img src="docs/screenshots/encyclopedia.png" width="100%" alt="Disease Encyclopedia"/>
@@ -122,9 +124,9 @@ Users can contact the PlantGuard AI team using the integrated contact form power
 
 ---
 
-### 📄 AI Diagnosis PDF Report
+### 📄 Printed Report
 
-PlantGuard AI automatically generates a professional multi-page PDF diagnosis report containing the prediction results, confidence score, disease overview, treatment recommendations, and additional report metadata.
+The report printed or saved as PDF from the browser.
 
 <p align="center">
   <img src="docs/screenshots/pdf-result-1.png" width="100%" alt="AI Diagnosis PDF Report - Page 1"/>
@@ -145,8 +147,8 @@ graph TD
     B --> D["Disease Metadata (JSON)"]
     C --> E["AI Prediction Result"]
     D --> E
-    E --> F["AI Diagnosis Dashboard"]
-    F --> G["Professional PDF Report Generation"]
+    E --> F["Prediction Report"]
+    F --> G["Browser print / save as PDF"]
 
     style A fill:#61DAFB,stroke:#20232a,color:#000
     style B fill:#000,stroke:#333,color:#fff
@@ -170,9 +172,9 @@ flowchart TD
     E --> F["Disease Prediction Generated"]
     F --> G["Disease Information Loaded"]
     F --> H["Confidence Score Calculated"]
-    G --> I["AI Diagnosis Dashboard"]
+    G --> I["Prediction Report"]
     H --> I
-    I --> J["Download Professional PDF Report"]
+    I --> J["Print / Save as PDF"]
 ```
 
 ---
@@ -209,12 +211,13 @@ flowchart TD
 | Keras | Model loading and inference |
 | MobileNetV2 (fine-tuned) | Plant disease classification model |
 
-### Report Generation
+### Testing
 
 | Technology | Purpose |
 |------------|---------|
-| jsPDF | Generate downloadable PDF reports |
-| html2canvas | Capture dashboard content for PDF export |
+| pytest | Backend API and model tests |
+| Vitest, Testing Library | Frontend workflow tests |
+| GitHub Actions | Tests, lint and build on each pull request |
 
 ---
 
@@ -226,6 +229,8 @@ PlantGuard-AI/
 ├── backend/
 │   ├── app.py
 │   ├── requirements.txt
+│   ├── requirements-dev.txt
+│   ├── tests/
 │   ├── models/
 │   │   └── plant_disease_model_finetuned.h5
 │   └── data/
@@ -252,7 +257,11 @@ PlantGuard-AI/
 │   ├── package.json
 │   └── vite.config.js
 │
+├── .github/workflows/ci.yml
+│
 ├── docs/
+│   ├── MODEL.md
+│   ├── V2_ROADMAP.md
 │   └── screenshots/
 │       ├── home.png
 │       ├── detection-before.png
@@ -273,11 +282,11 @@ PlantGuard-AI/
 
 **🏠 Home** — Introduces PlantGuard AI with an overview of the platform, project highlights, and quick navigation to disease detection.
 
-**🔍 Detection Tool** — Allows users to upload plant leaf images, perform AI-powered disease prediction, visualize confidence scores, and generate professional PDF diagnosis reports.
+**🔍 Detection Tool** — Upload a leaf image, see the predicted condition and model score, and print the report.
 
 **📚 Disease Encyclopedia** — Provides a searchable database of plant diseases, including symptoms, prevention strategies, and treatment recommendations.
 
-**📄 AI Diagnosis Report** — Displays comprehensive prediction results, including disease prediction, confidence score, severity level, disease overview, prevention guidelines, risk factors, chemical treatments, and organic remedies. Users can also download the diagnosis as a professional PDF report.
+**📄 Prediction Report** — Shows prediction, score, severity, overview, prevention, risk factors, chemical treatments and organic remedies.
 
 **✉️ Contact** — A responsive contact page integrated with EmailJS, allowing users to submit inquiries or feedback directly from the application.
 
@@ -285,153 +294,99 @@ PlantGuard-AI/
 
 ## ⚙️ Installation & Setup
 
-Follow the steps below to run PlantGuard AI locally.
-
-### 1️⃣ Clone the Repository
+Requirements: **Python 3.11** and **Node.js 22.22.2 or newer** (24.15+ also works).
 
 ```bash
 git clone https://github.com/dhanushgowdars/PlantGuard-AI.git
 cd PlantGuard-AI
 ```
 
-### 2️⃣ Backend Setup
-
-Navigate to the backend directory.
+### Backend
 
 ```bash
 cd backend
-```
-
-**Create a virtual environment**
-
-Windows:
-```bash
 python -m venv .venv
-.venv\Scripts\activate
-```
-
-Linux / macOS:
-```bash
-python3 -m venv .venv
-source .venv/bin/activate
-```
-
-**Install Python dependencies**
-
-```bash
+source .venv/bin/activate        # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
-```
-
-The backend requires packages such as:
-- Flask
-- Flask-CORS
-- TensorFlow
-- Pillow
-- NumPy
-
-**Run the Flask server**
-
-```bash
 python app.py
 ```
 
-The backend will start at:
+The API starts at `http://localhost:5000`; `GET /health` reports whether the model loaded.
 
-```
-http://localhost:5000
-```
+Optional environment variables (see `backend/.env.example`): `PORT`, `MODEL_PATH`, `MAX_UPLOAD_MB` (10), `CONFIDENCE_THRESHOLD` (50), `CORS_ORIGINS` (`*`).
 
-### 3️⃣ Frontend Setup
+For production: `gunicorn app:app` from the `backend` folder.
 
-Open another terminal and navigate to the frontend folder.
+### Frontend
 
 ```bash
 cd frontend
-```
-
-**Install the required packages**
-
-```bash
-npm install
-```
-
-**Configure environment variables**
-
-Create a `.env` file inside the `frontend` folder:
-
-```env
-VITE_API_URL=http://localhost:5000
-VITE_EMAILJS_SERVICE_ID=your_service_id
-VITE_EMAILJS_TEMPLATE_ID=your_template_id
-VITE_EMAILJS_PUBLIC_KEY=your_public_key
-```
-
-**Start the frontend**
-
-```bash
+npm ci
+cp .env.example .env             # Windows: copy .env.example .env
 npm run dev
 ```
 
-The application will be available at:
+Open `http://localhost:5173`. `VITE_API_URL` sets the backend address; without it, development uses `http://localhost:5000` and production builds use the hosted backend. The contact form needs the three `VITE_EMAILJS_*` values.
 
+### Tests
+
+```bash
+cd backend
+pip install -r requirements-dev.txt
+python -m pytest tests
 ```
-http://localhost:5173
+
+```bash
+cd frontend
+npm run lint
+npm test
+npm run build
 ```
+
+`tests/test_api.py` uses a mocked model. `tests/test_model.py` runs real inference with the committed model; it is a smoke test, not an accuracy measurement.
 
 ---
 
 ## 🔌 API Documentation
 
-**Base URL**
+### `POST /predict`
 
-```
-http://localhost:5000
-```
-
-### Predict Plant Disease
-
-**Endpoint**
-
-```http
-POST /predict
-```
-
-**Request**
-
-Content-Type: `multipart/form-data`
-
-**Form Data**
-
-| Field | Type | Description |
-|--------|------|-------------|
-| file | Image | Plant leaf image |
-
-**Successful Response**
+`multipart/form-data` with a `file` field: JPG, PNG, WEBP or BMP, up to 10 MB, at least 32 px per side, at most 50 megapixels.
 
 ```json
 {
-  "prediction": "Corn (maize) Northern Leaf Blight",
-  "confidence": "96.81%",
+  "prediction": "Corn_(maize)___Northern_Leaf_Blight",
+  "confidence": "96.24%",
+  "confidence_score": 96.24,
+  "confidence_threshold": 50.0,
+  "low_confidence": false,
   "details": {
     "description": "...",
-    "severity": "Medium",
+    "severity": "medium",
     "precautions": [],
     "risk_factors": [],
-    "treatment": {
-      "chemical": [],
-      "organic": []
-    }
+    "treatment": { "chemical": [], "organic": [] }
   }
 }
 ```
 
-**Error Response**
+Errors return `{"error": "message", "code": "..."}`:
 
-```json
-{
-  "error": "Unable to process the uploaded image."
-}
-```
+| Status | `code` |
+|---|---|
+| 400 | `no_file`, `empty_file`, `corrupted_image`, `image_too_small` |
+| 413 | `file_too_large`, `image_too_large` |
+| 415 | `unsupported_format` |
+| 500 | `inference_failed`, `internal_error` |
+| 503 | `model_unavailable` |
+
+### `GET /diseases`
+
+Returns the encyclopedia entries.
+
+### `GET /health`
+
+`200 {"status": "ok", "model_loaded": true}`, or `503` if the model is unavailable.
 
 ---
 
@@ -440,15 +395,13 @@ Content-Type: `multipart/form-data`
 PlantGuard AI uses a fine-tuned **MobileNetV2** convolutional neural network for plant disease classification.
 
 **Model Highlights**
-- Fine-tuned MobileNetV2 architecture
-- TensorFlow / Keras implementation
-- Transfer learning approach
-- Optimized for plant leaf disease classification
-- Fast inference for real-time predictions
+- MobileNetV2 backbone with a custom 38-class head (transfer learning)
+- 3.6 million parameters; runs on CPU
+- Accuracy has **not** been measured: no test set or evaluation results are in the repository. See [docs/MODEL.md](docs/MODEL.md).
 
 **Model Input**
 - RGB plant leaf image
-- Automatically preprocessed before inference
+- Converted to RGB, resized to 224x224 and scaled to [0, 1]
 
 **Model Output**
 
@@ -468,7 +421,7 @@ The Flask backend then uses the predicted class to retrieve additional disease i
 - Chemical treatment recommendations
 - Organic treatment recommendations
 
-This information is combined to generate the AI Diagnosis Dashboard and the downloadable PDF report.
+This information is combined into the prediction report.
 
 **Model File**
 
@@ -535,41 +488,22 @@ flowchart LR
     C --> D["Disease Prediction"]
     D --> E["Confidence Score"]
     D --> F["Disease Metadata Lookup"]
-    E --> G["AI Diagnosis Dashboard"]
+    E --> G["Prediction Report"]
     F --> G
-    G --> H["PDF Report Generation"]
+    G --> H["Browser print / save as PDF"]
 ```
 
 ---
 
-## 📄 AI Diagnosis Report
+## ⚠️ Limitations
 
-PlantGuard AI automatically generates a professional PDF report after each successful prediction.
-
-The report includes:
-- Uploaded plant image
-- Predicted disease
-- Confidence score
-- Severity level
-- Disease overview
-- Prevention guidelines
-- Risk factors
-- Chemical treatments
-- Organic remedies
-- Report metadata (date & report ID)
-
-The generated multi-page PDF report can be downloaded and shared for educational purposes, documentation, or future reference.
-
----
-
-## 🌟 Project Highlights
-
-- Built a complete full-stack AI application using **React**, **Flask**, and **TensorFlow**.
-- Implemented an end-to-end image classification workflow from upload to prediction.
-- Designed a responsive user interface with a modern AI diagnosis dashboard.
-- Integrated disease metadata to provide meaningful recommendations beyond simple classification.
-- Added professional PDF report generation for prediction results.
-- Organized the project with separate frontend, backend, and documentation modules.
+- No measured accuracy, calibration or per-class performance.
+- Non-leaf and unsupported-crop images still receive a prediction, sometimes with a high score.
+- The training preprocessing is unknown; see [docs/MODEL.md](docs/MODEL.md).
+- Severity is a fixed property of the predicted disease, not measured from the photo.
+- Treatment text has not been reviewed by an agronomist. Follow local regulations and product labels.
+- The Privacy Policy and Terms pages are placeholder text.
+- The free-tier backend can take a while to answer the first request.
 
 ---
 
@@ -579,7 +513,7 @@ Potential enhancements for future versions include:
 
 - 📷 Live camera-based disease detection
 - 🌐 Multi-language support
-- ☁️ Cloud deployment
+- 📏 Evaluation on a held-out test set and on field photos
 - 📱 Mobile application
 - 🌾 Support for additional crops and diseases
 - 📈 Continuous model improvement with larger datasets
