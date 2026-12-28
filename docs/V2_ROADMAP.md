@@ -42,7 +42,20 @@ Status key: [ ] not started, [~] in progress, [x] done, [-] deferred
 
 ## Phase 5: repository completion
 - [x] Dependencies, README, screenshots, limitations
-- [ ] Deployment status check
+- [x] Deployment status checked on 28 Dec 2026 (nothing redeployed by hand)
+
+## Deployment status (production, still the old code)
+| Check | Result |
+|---|---|
+| Render `/` and `/diseases` | 200; the first request took 106 s (cold start) |
+| Render `POST /predict` | **502 after about 32 s, three times out of three** |
+| Vercel `/` | 200, calls the Render URL |
+| Vercel `/detect`, `/encyclopedia` opened directly | **404** |
+
+- [~] 404: rewrite added to `vercel.json`; confirm on a preview deployment
+- [~] 502: cause unconfirmed without Render logs. The timing matches gunicorn's 30 s
+      default, so `backend/gunicorn.conf.py` raises it. Running out of memory is
+      another possibility. Check the logs and start command after deploying.
 
 ## Deferred
 - [-] Evaluate both preprocessing scalings and calibrate the threshold on a real test set
