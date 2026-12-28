@@ -20,16 +20,16 @@ const Home = () => {
             <h1>AI-Powered Plant Disease Detection</h1>
             <p>
               Protect your crops with cutting-edge artificial intelligence. Detect diseases early, 
-              get accurate diagnoses, and receive expert treatment recommendations instantly.
+              get an AI estimate, and read treatment guidance for the predicted condition.
             </p>
             <div className="hero-buttons">
               <Link to="/detect" className="cta-button">Start Free Detection</Link>
               <Link to="/about" className="cta-button-secondary">Learn More</Link>
             </div>
             <div className="hero-stats">
-              <div className="stat-item"><strong>98%</strong><span>Accuracy Rate</span></div>
-              <div className="stat-item"><strong>50+</strong><span>Disease Types</span></div>
-              <div className="stat-item"><strong>10k+</strong><span>Scans Daily</span></div>
+              <div className="stat-item"><strong>38</strong><span>Model Classes</span></div>
+              <div className="stat-item"><strong>14</strong><span>Crops Covered</span></div>
+              <div className="stat-item"><strong>69</strong><span>Encyclopedia Entries</span></div>
             </div>
           </div>
           <div className="hero-image">
@@ -46,7 +46,7 @@ const Home = () => {
           <div className="feature-card">
             <div className="feature-icon" style={{ backgroundColor: '#ecfdf5' }}><FaFlask color="#10b981" size={24} /></div>
             <h3>AI-Powered Detection</h3>
-            <p>Our system utilizes advanced Convolutional Neural Networks (CNNs) trained on thousands of images to provide highly accurate disease identification from a single leaf photo.</p>
+            <p>Our system utilizes advanced Convolutional Neural Networks (CNNs) trained on leaf images to suggest a likely disease from a single leaf photo.</p>
           </div>
           <div className="feature-card">
             <div className="feature-icon" style={{ backgroundColor: '#eff6ff' }}><FaBookOpen color="#3b82f6" size={24} /></div>
@@ -65,13 +65,13 @@ const Home = () => {
           </div>
           <div className="feature-card">
             <div className="feature-icon" style={{ backgroundColor: '#fef2f2' }}><FaBolt color="#ef4444" size={24} /></div>
-            <h3>Fast & Accurate</h3>
-            <p>Our optimized AI models leverage state-of-the-art architectures to deliver diagnoses that are not only rapid but also consistently precise and reliable.</p>
+            <h3>Lightweight Model</h3>
+            <p>A compact MobileNetV2 classifier runs on CPU. Results are estimates and can be wrong, especially for photos unlike its training images.</p>
           </div>
           <div className="feature-card">
             <div className="feature-icon" style={{ backgroundColor: '#f0f9ff' }}><FaUsers color="#0ea5e9" size={24} /></div>
-            <h3>Expert Support</h3>
-            <p>Connect with a community of agricultural experts and access a library of verified treatment protocols, ensuring you're following best practices.</p>
+            <h3>Know When to Ask</h3>
+            <p>Unsure results are marked as inconclusive. Confirm any diagnosis with a local agricultural expert before treating your crop.</p>
           </div>
         </div>
       </section>
@@ -83,7 +83,7 @@ const Home = () => {
         <div className="steps-grid">
           <div className="step-card"><div className="step-number">01</div><div className="step-content"><FaUpload className="step-icon" /><h3>Upload Image</h3><p>Take a clear photo of the affected plant leaf and upload it to our platform.</p></div></div>
           <div className="step-card"><div className="step-number">02</div><div className="step-content"><FaMicroscope className="step-icon" /><h3>AI Analysis</h3><p>Our deep learning models analyze the image and identify potential diseases.</p></div></div>
-          <div className="step-card"><div className="step-number">03</div><div className="step-content"><FaClipboardList className="step-icon" /><h3>Get Results</h3><p>Receive a detailed diagnosis, severity assessment, and treatment recommendations.</p></div></div>
+          <div className="step-card"><div className="step-number">03</div><div className="step-content"><FaClipboardList className="step-icon" /><h3>Get Results</h3><p>Receive a predicted condition, its typical severity, and treatment recommendations.</p></div></div>
         </div>
       </section>
       
@@ -99,7 +99,7 @@ const Home = () => {
       {/* ===== Call to Action Section ===== */}
       <section className="cta-section">
         <h2>Ready to Protect Your Crops?</h2>
-        <p>Join thousands of farmers and agriculture professionals using PlantGuard AI to ensure healthier crops and sustainable farming practices.</p>
+        <p>Use PlantGuard AI as a first check on a suspicious leaf.</p>
         <Link to="/detect" className="cta-button-secondary">Start Free Detection Now</Link>
       </section>
     </div>

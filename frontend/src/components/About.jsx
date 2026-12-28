@@ -22,7 +22,7 @@ const About = () => {
         <div className="mission-content">
           <h2>Our Mission</h2>
           <p>
-            Our mission is to empower farmers, gardeners, and agricultural professionals with cutting-edge technology to protect crops and ensure a sustainable future. We believe that by providing accessible, accurate, and instant plant disease diagnoses, we can help reduce crop loss, minimize chemical usage, and promote healthier ecosystems.
+            Our mission is to empower farmers, gardeners, and agricultural professionals with cutting-edge technology to protect crops and ensure a sustainable future. We believe that by providing accessible and fast plant disease diagnoses, we can help reduce crop loss, minimize chemical usage, and promote healthier ecosystems.
           </p>
         </div>
         <div className="mission-image">
@@ -39,7 +39,7 @@ const About = () => {
               <FaBullseye color="#10b981" size={24} />
             </div>
             <h3>Accuracy</h3>
-            <p>We are committed to providing the most precise and reliable diagnoses, leveraging rigorously tested AI models.</p>
+            <p>We aim to be clear about what the model can and cannot tell you, and to show when a result is uncertain.</p>
           </div>
           <div className="value-card">
             <div className="value-icon-wrapper" style={{ backgroundColor: '#eff6ff' }}>
@@ -64,7 +64,7 @@ const About = () => {
           <FaCogs className="technology-icon" />
           <h2>The Technology Behind the Tool</h2>
           <p>
-            PlantGuard AI is built upon a sophisticated deep learning model, specifically a Convolutional Neural Network (CNN). Our model has been trained on the extensive PlantVillage dataset, containing tens of thousands of images. Through <strong>Transfer Learning</strong>, we have fine-tuned a state-of-the-art architecture to achieve high accuracy in identifying plant diseases from simple leaf images.
+            PlantGuard AI is built upon a sophisticated deep learning model, specifically a Convolutional Neural Network (CNN). Our model has been trained on the extensive PlantVillage dataset, containing tens of thousands of images. Through <strong>Transfer Learning</strong>, we have fine-tuned a MobileNetV2 network to classify 38 leaf conditions. No measured accuracy figure is published for this model.
           </p>
         </div>
       </section>
@@ -72,7 +72,7 @@ const About = () => {
       {/* ===== Call to Action Section ===== */}
       <section className="about-cta-section">
         <h2>See Our Technology in Action</h2>
-        <p>Ready to try it for yourself? Use our free tool to get an instant diagnosis.</p>
+        <p>Ready to try it for yourself? Use our free tool to get a quick estimate.</p>
         <Link to="/detect" className="cta-button">
           Start Detection Now
         </Link>

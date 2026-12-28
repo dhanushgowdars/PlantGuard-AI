@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import { IoLeafSharp } from 'react-icons/io5'; 
 import './Footer.css'; 
 
@@ -14,18 +15,18 @@ const Footer = () => {
         <div className="footer-section">
           <h4>Quick Links</h4>
           <ul>
-            <li><a href="/">Home</a></li>
-            <li><a href="/detect">Detection Tool</a></li>
-            <li><a href="/encyclopedia">Disease Encyclopedia</a></li>
-            <li><a href="/about">About Us</a></li>
+            <li><Link to="/">Home</Link></li>
+            <li><Link to="/detect">Detection Tool</Link></li>
+            <li><Link to="/encyclopedia">Disease Encyclopedia</Link></li>
+            <li><Link to="/about">About Us</Link></li>
           </ul>
         </div>
         <div className="footer-section">
           <h4>Resources</h4>
           <ul>
-            <li><a href="/contact">Contact</a></li>
-            <li><a href="/privacy-policy">Privacy Policy</a></li>
-            <li><a href="/terms-of-service">Terms of Service</a></li>
+            <li><Link to="/contact">Contact</Link></li>
+            <li><Link to="/privacy-policy">Privacy Policy</Link></li>
+            <li><Link to="/terms-of-service">Terms of Service</Link></li>
           </ul>
         </div>
       </div>

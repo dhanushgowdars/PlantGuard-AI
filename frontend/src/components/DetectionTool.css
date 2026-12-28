@@ -532,6 +532,8 @@
   .dt-container {
     max-width: 100% !important;
     width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
   }
 
   /* Compress Spacing */
@@ -549,8 +551,8 @@
     align-items: flex-start !important;
     gap: 1.5rem !important;
   }
-  .diagnosis-image-container { width: 45% !important; }
-  .diagnosis-stats { width: 55% !important; }
+  .diagnosis-image-container { flex: 45 1 0; min-width: 0; }
+  .diagnosis-stats { flex: 55 1 0; min-width: 0; }
   .diagnosis-image { max-height: 220px !important; } /* Tighter image */
 
   /* Side-by-Side Overview Section */
@@ -560,8 +562,8 @@
     align-items: stretch !important;
     gap: 1.5rem !important;
   }
-  .summary-table-wrapper { width: 40% !important; margin: 0 !important;}
-  .description-card { width: 60% !important; margin: 0 !important;}
+  .summary-table-wrapper { flex: 40 1 0; min-width: 0; margin: 0 !important;}
+  .description-card { flex: 60 1 0; min-width: 0; margin: 0 !important;}
 
   /* 2x2 Bottom Grid */
   .details-grid {
@@ -586,4 +588,25 @@
     -webkit-print-color-adjust: exact !important;
     print-color-adjust: exact !important;
   }
+}
+
+.upload-hint,
+.loading-hint {
+  font-size: 0.85rem !important;
+  color: #64748b;
+}
+.loading-hint {
+  text-align: center;
+}
+.low-confidence {
+  background-color: #fffbeb;
+  border: 1px solid #fcd34d;
+  border-radius: 8px;
+  padding: 1rem 1.25rem;
+  color: #78350f;
+  text-align: center;
+}
+.low-confidence h3 {
+  color: #92400e;
+  margin-top: 0;
 }
