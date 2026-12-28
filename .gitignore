@@ -22,3 +22,5 @@ build/
 
 # Windows
 Thumbs.db
+# The committed inference model is intentionally tracked
+!backend/models/plant_disease_model_finetuned.h5
