@@ -4,6 +4,8 @@ import axios from 'axios';
 import { FaSearch, FaFilter, FaExclamationTriangle, FaCheckCircle, FaDotCircle, FaFlask, FaLeaf } from 'react-icons/fa';
 // Removed FaTimesCircle, Added FaDotCircle
 import './DiseaseEncyclopedia.css';
+import { API_BASE_URL, REQUEST_TIMEOUT_MS } from '../config';
+import { getErrorMessage } from '../apiErrors';
 
 const DiseaseEncyclopedia = () => {
   const [diseases, setDiseases] = useState([]);
@@ -11,6 +13,7 @@ const DiseaseEncyclopedia = () => {
   const [selectedCategory, setSelectedCategory] = useState('All Categories');
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const [attempt, setAttempt] = useState(0);
 
   const [allCategories, setAllCategories] = useState(['All Categories']);
 
@@ -19,17 +22,19 @@ const DiseaseEncyclopedia = () => {
       setLoading(true); 
       setError(null); 
       try {
-        const response = await axios.get('https://plantguard-ai-ft03.onrender.com/diseases'); 
+        const response = await axios.get(`${API_BASE_URL}/diseases`, {
+          timeout: REQUEST_TIMEOUT_MS,
+        });
         if (Array.isArray(response.data)) {
           setDiseases(response.data);
           const uniqueCategories = [...new Set(response.data.map(d => d.category || 'Unknown'))];
-          setAllCategories(['All Categories', ...uniqueCategories].sort()); 
+          setAllCategories(['All Categories', ...uniqueCategories.sort()]);
         } else {
           console.error("Received unexpected data format:", response.data);
           setError('Received invalid data format from the server.');
         }
       } catch (e) {
-        setError('Could not fetch disease data. Please ensure the backend server is running and accessible.');
+        setError(getErrorMessage(e));
         console.error("Error fetching diseases:", e);
       } finally {
         setLoading(false); 
@@ -37,7 +42,7 @@ const DiseaseEncyclopedia = () => {
     };
 
     fetchDiseases();
-  }, []); 
+  }, [attempt]);
 
   const filteredDiseases = diseases.filter(disease => {
     const nameLower = disease.name?.toLowerCase() || '';
@@ -72,7 +77,8 @@ const DiseaseEncyclopedia = () => {
       <div className="encyclopedia-page error-state">
         <div className="error-box">
           <FaExclamationTriangle size={30} color="#ef4444" />
-          <p>{error}</p>
+          <p role="alert">{error}</p>
+          <button className="cta-button" onClick={() => setAttempt((n) => n + 1)}>Try Again</button>
         </div>
       </div>
     );
