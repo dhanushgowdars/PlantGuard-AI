@@ -42,20 +42,22 @@ Status key: [ ] not started, [~] in progress, [x] done, [-] deferred
 
 ## Phase 5: repository completion
 - [x] Dependencies, README, screenshots, limitations
-- [x] Deployment status checked on 28 Dec 2026 (nothing redeployed by hand)
+- [x] Deployment status checked and documented
+- [x] Local setup verified from a fresh clone on Linux (Windows steps not run)
 
-## Deployment status (production, still the old code)
+**V2 status: complete as a locally runnable project.**
+
+## Deployment status (old code, checked 28 Dec 2026)
 | Check | Result |
 |---|---|
-| Render `/` and `/diseases` | 200; the first request took 106 s (cold start) |
-| Render `POST /predict` | **502 after about 32 s, three times out of three** |
+| Render `/` and `/diseases` | 200; the first request took 106 s |
+| Render `POST /predict` | 502 after about 32 s, three times out of three |
 | Vercel `/` | 200, calls the Render URL |
-| Vercel `/detect`, `/encyclopedia` opened directly | **404** |
+| Vercel `/detect`, `/encyclopedia` opened directly | 404 |
 
-- [~] 404: rewrite added to `vercel.json`; confirm on a preview deployment
-- [~] 502: cause unconfirmed without Render logs. The timing matches gunicorn's 30 s
-      default, so `backend/gunicorn.conf.py` raises it. Running out of memory is
-      another possibility. Check the logs and start command after deploying.
+- [-] Production deployment: out of scope. The Render service is not in the current
+      workspace. Old accounts will not be investigated, and no new hosting will be created.
+- [-] The Vercel rewrite and gunicorn timeout are in the code but unverified on a deployment.
 
 ## Deferred
 - [-] Evaluate both preprocessing scalings and calibrate the threshold on a real test set
@@ -63,4 +65,5 @@ Status key: [ ] not started, [~] in progress, [x] done, [-] deferred
 - [-] Apply EXIF orientation before inference (changes model input; evaluate first)
 - [-] Replace placeholder policy pages and unverified `@plantguard.ai` contact addresses
 - [-] Agronomic review of treatment text
-- [-] `runtime.txt` is not read by Render; if the host should use Python 3.11.9, set `PYTHON_VERSION` there
+- [-] If hosting is set up again: set `PYTHON_VERSION=3.11.9` (Render does not read `runtime.txt`),
+      and point `VITE_API_URL` at the new backend

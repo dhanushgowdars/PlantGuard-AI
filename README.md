@@ -55,6 +55,8 @@ The application combines a **React frontend**, a **Flask REST API**, and a **Ten
 
 > **Results are estimates, not diagnoses.** No accuracy figure has been measured for this model, and it will also predict a class for images that are not leaves. See [Limitations](#-limitations).
 
+> **Run it locally.** This is a portfolio project with no maintained live demo. See [Installation & Setup](#️-installation--setup) and [Deployment status](#-deployment-status).
+
 ---
 
 ## 🌿 Key Features
@@ -305,7 +307,7 @@ cd PlantGuard-AI
 
 ```bash
 cd backend
-python -m venv .venv
+python3.11 -m venv .venv         # Windows: py -3.11 -m venv .venv
 source .venv/bin/activate        # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 python app.py
@@ -326,7 +328,7 @@ cp .env.example .env             # Windows: copy .env.example .env
 npm run dev
 ```
 
-Open `http://localhost:5173`. `VITE_API_URL` sets the backend address; without it, development uses `http://localhost:5000` and production builds use the hosted backend. The contact form needs the three `VITE_EMAILJS_*` values.
+Keep the backend running in its own terminal, then open `http://localhost:5173`. `VITE_API_URL` sets the backend address; without it, development uses `http://localhost:5000` and production builds use the old hosted backend (see [Deployment status](#-deployment-status)). The contact form only sends if the three `VITE_EMAILJS_*` values are your own; everything else works without them.
 
 ### Tests
 
@@ -495,6 +497,18 @@ flowchart LR
 
 ---
 
+## 🌐 Deployment status
+
+**Production deployment is not supported at present.** When checked on 28 December 2026:
+
+- the old Render backend answered `/` and `/diseases`, but `POST /predict` returned 502;
+- the old Vercel frontend returned 404 when `/detect` or `/encyclopedia` was opened directly;
+- the Render service is not visible in the maintainer's current workspace, so its logs and settings could not be inspected.
+
+`vercel.json` and `backend/gunicorn.conf.py` contain changes aimed at these two faults. Neither has been verified on a deployment.
+
+---
+
 ## ⚠️ Limitations
 
 - No measured accuracy, calibration or per-class performance.
@@ -503,7 +517,6 @@ flowchart LR
 - Severity is a fixed property of the predicted disease, not measured from the photo.
 - Treatment text has not been reviewed by an agronomist. Follow local regulations and product labels.
 - The Privacy Policy and Terms pages are placeholder text.
-- The free-tier backend can take a while to answer the first request.
 
 ---
 
