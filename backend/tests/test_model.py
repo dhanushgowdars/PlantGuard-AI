@@ -2,13 +2,13 @@
 
 These are compatibility smoke tests. They do not measure accuracy.
 """
-import io
-
-from PIL import Image
+from pathlib import Path
 
 from conftest import backend
 
-SCREENSHOT = backend.BASE_DIR.parent / "docs" / "screenshots" / "detection-after.png"
+# A leaf cropped from the original README screenshot, for which the deployed app
+# had recorded "Northern Leaf Blight, 96.81%". It is a re-captured image.
+EXAMPLE = Path(__file__).parent / "fixtures" / "corn_leaf.png"
 
 
 def test_class_mapping_consistency():
@@ -36,15 +36,10 @@ def test_class_count_mismatch_is_rejected():
 
 
 def test_real_inference_on_recorded_example(client):
-    # The leaf shown in the README screenshot, cropped from the screenshot
-    # itself. The app recorded "Northern Leaf Blight, 96.81%" for the original.
-    buffer = io.BytesIO()
-    Image.open(SCREENSHOT).convert("RGB").crop((143, 264, 563, 579)).save(buffer, "PNG")
-    buffer.seek(0)
-
-    response = client.post(
-        "/predict", data={"file": (buffer, "leaf.png")}, content_type="multipart/form-data"
-    )
+    with EXAMPLE.open("rb") as f:
+        response = client.post(
+            "/predict", data={"file": (f, "leaf.png")}, content_type="multipart/form-data"
+        )
 
     body = response.get_json()
     assert response.status_code == 200
